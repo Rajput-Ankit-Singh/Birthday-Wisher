@@ -969,14 +969,28 @@ audio {
 }
 
 .bannar {
-	max-width: 100%;
+	width: 100%;
 	-webkit-transform:translate(0px,-500px);
 	-moz-transform:translate(0px,-500px);
 	-o-transform:translate(0px,-500px);
 	-ms-transform:translate(0px,-500px);
 	transform:translate(0px,-500px);
-
 }
+
+.banner-text {
+	font-family: 'Pacifico', cursive;
+	font-size: 80px;
+	color: #fff;
+	text-shadow: 3px 3px 0px #FF69B4, 6px 6px 0px #4169E1;
+	text-align: center;
+	padding: 20px;
+	background: rgba(255, 255, 255, 0.2);
+	border-radius: 20px;
+	display: inline-block;
+	transform: rotate(-5deg);
+	box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
 .bannar-come {
 	-webkit-animation: bannar_come linear 6s;
 	-webkit-transform:translate(0px,0px);
@@ -1078,41 +1092,80 @@ audio {
 .balloons {
 	position: fixed;
 	bottom: -200px;
-	opacity: 0.6;
+	opacity: 0.9;
 	z-index: 99;
 	width: 100px;
-	height: 183px;
-	background-repeat: no-repeat no-repeat;
-	background-size: 100px 183px;
+	height: 120px;
+	border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+	box-shadow: inset -10px -10px 0 rgba(0,0,0,0.1), 5px 10px 20px rgba(0,0,0,0.2);
+	background: #FF69B4; /* Default color */
+	transition: transform 0.5s ease-in-out;
 }
+
+.balloons:before {
+	content: '';
+	position: absolute;
+	bottom: -10px;
+	left: 50%;
+	transform: translateX(-50%);
+	width: 0;
+	height: 0;
+	border-left: 10px solid transparent;
+	border-right: 10px solid transparent;
+	border-bottom: 10px solid currentColor;
+}
+
+.balloons:after {
+	content: '';
+	position: absolute;
+	bottom: -60px;
+	left: 50%;
+	width: 2px;
+	height: 60px;
+	background: rgba(255, 255, 255, 0.6);
+}
+
 .balloons h2 {
 	text-transform: uppercase;
-	font-family: 'Signika', sans-serif;
+	font-family: 'Fredoka One', cursive;
 	font-size: 50px;
-	color: #BF4136;
-	text-shadow: 5px 5px 5px #FFF;
+	color: #fff;
+	text-shadow: 2px 2px 0px rgba(0,0,0,0.2);
 	display: none;
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	margin: 0;
 }
+
 #b1,#b11 {
-	background-image: url('b1.png');
+	background: radial-gradient(circle at 30% 30%, #FFEB3B, #FBC02D);
+	color: #FBC02D;
 }
 #b2,#b22 {
-	background-image: url('b2.png');
+	background: radial-gradient(circle at 30% 30%, #03A9F4, #0288D1);
+	color: #0288D1;
 }
 #b3,#b33 {
-	background-image: url('b3.png');
+	background: radial-gradient(circle at 30% 30%, #FF5252, #D32F2F);
+	color: #D32F2F;
 }
 #b4,#b44{
-	background-image: url('b4.png');
+	background: radial-gradient(circle at 30% 30%, #8BC34A, #689F38);
+	color: #689F38;
 }
 #b5,#b55{
-	background-image: url('b5.png');
+	background: radial-gradient(circle at 30% 30%, #9575CD, #512DA8);
+	color: #512DA8;
 }
 #b6,#b66{
-	background-image: url('b6.png');
+	background: radial-gradient(circle at 30% 30%, #4DB6AC, #00796B);
+	color: #00796B;
 }
 #b7,#b77{
-	background-image: url('b7.png');
+	background: radial-gradient(circle at 30% 30%, #F06292, #C2185B);
+	color: #C2185B;
 }
 .balloons-rotate-behaviour-one {
 	-webkit-animation: balloons_rotate_one linear 10s infinite;
@@ -1272,32 +1325,38 @@ audio {
 	display: none;
 }
 .message p {
-	font-family: 'Signika', sans-serif;
-	font-size: 30px;
-	text-transform: uppercase;
+	font-family: 'Dancing Script', cursive;
+	font-size: 40px;
+	text-transform: none;
 	color: #C4515C;
-	text-shadow: 2px 2px 2px #FFF;
+	text-shadow: 1px 1px 1px #FFF;
 	display: none;
 	font-weight: bold;
 }
 
 .btn-primary {
-        border-color: #466baf;
-        padding: 10px;
+        border: none;
+        padding: 15px 30px;
         text-transform: uppercase;
-        font-family: 'Signika', sans-serif;
+        font-family: 'Fredoka One', cursive;
         font-weight: 700;
         color: #fff;
-        background-color: #466baf;
+        background: linear-gradient(to right, #6a11cb 0%, #2575fc 100%);
+        border-radius: 50px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        transition: all 0.3s ease;
+        margin: 5px;
 }
     .btn-primary:hover,
     .btn-primary:focus,
     .btn-primary:active,
     .btn-primary.active,
     .open .dropdown-toggle.btn-primary {
-        border-color: #fff;
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+        background: linear-gradient(to right, #2575fc 0%, #6a11cb 100%);
         color: #fff;
-        background-color: #466baf;
+        outline: none;
     }
 
 

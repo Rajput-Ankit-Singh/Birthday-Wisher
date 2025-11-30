@@ -162,8 +162,35 @@ $('document').ready(function(){
 		$(this).fadeOut('slow').delay(3000).promise().done(function(){
 			$('#story').fadeIn('slow');
 		});
+
+        // Trigger confetti
+        createConfetti();
 	});
 	
+    function createConfetti() {
+        var colors = ['#f00', '#0f0', '#00f', '#ff0', '#0ff', '#f0f'];
+        for (var i = 0; i < 200; i++) {
+            var div = document.createElement('div');
+            div.style.position = 'fixed';
+            div.style.zIndex = '9999';
+            div.style.width = '10px';
+            div.style.height = '10px';
+            div.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+            div.style.left = Math.random() * 100 + '%';
+            div.style.top = -10 + '%';
+            div.style.opacity = Math.random();
+            div.style.transform = 'rotate(' + Math.random() * 360 + 'deg)';
+            document.body.appendChild(div);
+
+            $(div).animate({
+                top: '110%',
+                left: '+=' + (Math.random() * 200 - 100) + 'px'
+            }, 3000 + Math.random() * 5000, function() {
+                $(this).remove();
+            });
+        }
+    }
+
 	$('#story').click(function(){
 		$(this).fadeOut('slow');
 		$('.cake').fadeOut('fast').promise().done(function(){
